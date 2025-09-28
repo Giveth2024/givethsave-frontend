@@ -23,7 +23,7 @@ export default function Home() {
 
     async function checkServer() {
       try {
-        const res = await fetch("http://localhost:5000/")
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/`)
         const data = await res.json()
         if (active) {
           setServerMessage(data.message)
